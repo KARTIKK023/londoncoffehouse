@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London Coffee House — Barra 2, Kanpur</title>
+<meta name="description" content="London Coffee House, Barra 2, Kanpur — a vegetarian cafe & deli known for hazelnut cold coffee, fresh burgers, and a table that always has room for one more. Open daily till midnight.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "London Coffee House",
+  "servesCuisine": "Vegetarian",
+  "priceRange": "₹1–200",
+  "telephone": "+91 87564 17008",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Daroga Chauraha, Malikpuram, Barra 2, Barra World Bank",
+    "addressLocality": "Barra, Kanpur",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "208027",
+    "addressCountry": "IN"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.7",
+    "reviewCount": "58"
+  },
+  "openingHours": "Mo-Su 00:00-24:00"
+}
+</script>
+<style>
+  :root{
+    --paper:#efe3ce;
+    --paper-deep:#e3d1ab;
+    --ink:#2a1810;
+    --espresso:#3c2415;
+    --espresso-deep:#231208;
+    --cream:#f5ecd9;
+    --marigold:#cc9a2c;
+    --marigold-deep:#a97f1f;
+    --sage:#5c6b3f;
+    --cranberry:#8b2e3b;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-hand:'Kalam', cursive;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3{margin:0;}
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--marigold);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding-left:clamp(1.25rem,5vw,3rem);
+    padding-right:clamp(1.25rem,5vw,3rem);
+  }
+
+  /* ---------- shared bits ---------- */
+  .kicker{
+    font-family:var(--font-body);
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.78rem;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:.95rem;
+    padding:.85rem 1.5rem;
+    border-radius:3px;
+    text-decoration:none;
+    border:2px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--marigold);
+    color:var(--ink);
+    box-shadow:0 6px 0 var(--marigold-deep);
+  }
+  .btn-primary:hover{box-shadow:0 8px 0 var(--marigold-deep);}
+  .btn-ghost{
+    background:transparent;
+    border-color:rgba(245,236,217,.55);
+    color:var(--cream);
+  }
+  .btn-ghost:hover{border-color:var(--cream);}
+
+  .divider{display:block;width:100%;height:clamp(26px,4.5vw,46px);position:relative;margin-top:-1px;}
+
+  section{position:relative;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, #59341e 0%, transparent 60%),
+      var(--espresso);
+    color:var(--cream);
+    padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(4rem,9vw,6rem);
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:2rem;
+    align-items:center;
+  }
+  @media (max-width:820px){
+    .hero-inner{grid-template-columns:1fr;}
+  }
+  .hero .kicker{color:var(--marigold);}
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    line-height:1.02;
+    margin-top:.5rem;
+    letter-spacing:-.01em;
+  }
+  .hero .sub{
+    font-family:var(--font-hand);
+    font-size:clamp(1.15rem,2.6vw,1.5rem);
+    color:var(--cream);
+    opacity:.9;
+    margin-top:1rem;
+    transform:rotate(-1deg);
+    max-width:30ch;
+  }
+  .hindi{opacity:.7; font-size:.85em;}
+
+  .badge-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.9rem;
+    margin-top:1.75rem;
+    align-items:center;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    font-size:.85rem;
+    font-weight:600;
+    padding:.5rem .9rem;
+    border-radius:999px;
+    background:rgba(245,236,217,.08);
+    border:1px solid rgba(245,236,217,.3);
+  }
+  .pill .dot{
+    width:.5rem;height:.5rem;border-radius:50%;
+    background:#7fbf6a;
+    box-shadow:0 0 0 3px rgba(127,191,106,.25);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:.45;}
+  }
+
+  .stamp{
+    font-family:var(--font-body);
+    font-weight:700;
+    border:2px dashed rgba(245,236,217,.55);
+    border-radius:50%;
+    width:6.4rem;height:6.4rem;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    line-height:1.05;
+    flex-shrink:0;
+  }
+  .stamp .num{font-size:1.25rem;}
+  .stamp .lbl{font-size:.6rem;letter-spacing:.06em;opacity:.8;text-transform:uppercase;margin-top:.15rem;}
+
+  .price-tag{
+    font-family:var(--font-hand);
+    font-size:1rem;
+    background:var(--cranberry);
+    color:var(--cream);
+    padding:.5rem 1rem .5rem .8rem;
+    position:relative;
+    transform:rotate(3deg);
+    border-radius:2px 8px 8px 2px;
+  }
+  .price-tag::before{
+    content:"";
+    position:absolute;left:-6px;top:50%;
+    transform:translateY(-50%);
+    width:12px;height:12px;
+    background:var(--espresso);
+    border-radius:50%;
+    box-shadow:0 0 0 2px var(--cranberry) inset;
+  }
+
+  .cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.25rem;}
+
+  .cup-art{justify-self:center;}
+  .steam path{
+    transform-origin:bottom center;
+    animation:steam 3.2s ease-in-out infinite;
+  }
+  .steam path:nth-child(2){animation-delay:.5s;}
+  .steam path:nth-child(3){animation-delay:1s;}
+  @keyframes steam{
+    0%{opacity:.55; transform:translateY(0) scaleX(1);}
+    50%{opacity:1; transform:translateY(-10px) scaleX(1.18);}
+    100%{opacity:.55; transform:translateY(-20px) scaleX(.88);}
+  }
+
+  /* ---------- vibe / corkboard ---------- */
+  .vibe{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(42,24,16,.08) 1px, transparent 0) 0 0/22px 22px,
+      var(--paper);
+    padding:clamp(4rem,8vw,6rem) 0;
+  }
+  .section-head{max-width:46rem;margin-bottom:3rem;}
+  .section-head .kicker{color:var(--cranberry);}
+  .section-title{
+    font-family:var(--font-hand);
+    font-weight:700;
+    color:var(--ink);
+    font-size:clamp(1.9rem,4.4vw,2.7rem);
+    transform:rotate(-1deg);
+    margin-top:.4rem;
+  }
+  .section-note{
+    font-family:var(--font-body);
+    font-size:1rem;
+    color:rgba(42,24,16,.75);
+    margin-top:.75rem;
+    max-width:42ch;
+  }
+
+  .pin-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:2.75rem 2rem;
+  }
+  .pin-card{
+    background:var(--cream);
+    padding:2.2rem 1.5rem 1.75rem;
+    box-shadow:0 16px 26px -16px rgba(42,24,16,.45);
+    position:relative;
+    border-radius:2px;
+  }
+  .pin-card:nth-child(odd){transform:rotate(-1.6deg);}
+  .pin-card:nth-child(even){transform:rotate(1.4deg);}
+  .pin-card::before{
+    content:"";
+    position:absolute;top:-.6rem;left:50%;
+    transform:translateX(-50%);
+    width:1.1rem;height:1.1rem;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e8899a, var(--cranberry) 65%);
+    box-shadow:0 3px 5px rgba(0,0,0,.35);
+  }
+  .pin-card .icon{
+    width:2.4rem;height:2.4rem;
+    color:var(--sage);
+    margin-bottom:1rem;
+  }
+  .pin-card h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.2rem;
+    margin-bottom:.5rem;
+  }
+  .pin-card p{
+    font-size:.95rem;
+    line-height:1.5;
+    color:rgba(42,24,16,.82);
+  }
+
+  /* Reveal-on-scroll is purely a progressive enhancement: content is fully
+     visible by default, and only hidden-then-faded-in once JS confirms it
+     can animate it back in (the 'js' class is added immediately in <head>). */
+  .js .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .js .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ---------- menu / chalkboard ---------- */
+  .menu{
+    background:
+      radial-gradient(circle at 3px 3px, rgba(245,236,217,.05) 1.4px, transparent 0) 0 0/26px 26px,
+      var(--espresso-deep);
+    color:var(--cream);
+    padding:clamp(4rem,8vw,6rem) 0;
+  }
+  .menu .section-head .kicker{color:var(--marigold);}
+  .menu .section-title{color:var(--cream);}
+  .menu .section-note{color:rgba(245,236,217,.65);}
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2.5rem;
+  }
+  @media (max-width:760px){
+    .menu-grid{grid-template-columns:1fr;}
+  }
+  .menu-col h3{
+    font-family:var(--font-hand);
+    color:var(--marigold);
+    font-size:1.35rem;
+    border-bottom:1px dashed rgba(245,236,217,.35);
+    padding-bottom:.6rem;
+    margin-bottom:1rem;
+  }
+  .menu-col li{
+    display:flex;
+    justify-content:space-between;
+    gap:1rem;
+    padding:.55rem 0;
+    font-size:.98rem;
+    border-bottom:1px dotted rgba(245,236,217,.15);
+  }
+  .menu-col li:last-child{border-bottom:none;}
+  .menu-col .tag{
+    font-family:var(--font-hand);
+    font-size:.8rem;
+    color:var(--sage);
+    background:rgba(92,107,63,.18);
+    padding:.15rem .5rem;
+    border-radius:999px;
+    white-space:nowrap;
+    align-self:center;
+  }
+  .menu-foot{
+    margin-top:2.5rem;
+    font-size:.85rem;
+    font-style:italic;
+    color:rgba(245,236,217,.55);
+    max-width:40ch;
+  }
+
+  /* ---------- reviews ---------- */
+  .reviews{
+    background:var(--paper-deep);
+    padding:clamp(4rem,8vw,6rem) 0;
+  }
+  .review-top{
+    display:flex;
+    align-items:center;
+    gap:1.75rem;
+    flex-wrap:wrap;
+    margin-bottom:3rem;
+  }
+  .big-stamp{
+    width:8.5rem;height:8.5rem;
+    border-radius:50%;
+    border:3px solid var(--cranberry);
+    color:var(--cranberry);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-6deg);
+    font-family:var(--font-display);
+    flex-shrink:0;
+  }
+  .big-stamp .stars{font-size:1.6rem;font-weight:700;letter-spacing:.02em;}
+  .big-stamp .count{font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:.2rem;}
+
+  .review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:2rem;
+  }
+  .review-card{
+    background:var(--cream);
+    padding:1.75rem 1.5rem;
+    position:relative;
+    box-shadow:0 10px 20px -14px rgba(42,24,16,.4);
+  }
+  .review-card:nth-child(1){transform:rotate(-1deg);}
+  .review-card:nth-child(2){transform:rotate(1.2deg);}
+  .review-card:nth-child(3){transform:rotate(-.8deg);}
+  .review-card::before{
+    content:"";
+    position:absolute;top:-.5rem;left:1.4rem;
+    width:3.2rem;height:1.1rem;
+    background:rgba(204,154,44,.55);
+    transform:rotate(-4deg);
+  }
+  .review-card p{
+    font-size:1rem;
+    line-height:1.55;
+    color:rgba(42,24,16,.88);
+  }
+  .review-card .stars-mini{color:var(--marigold-deep); margin-bottom:.6rem; font-size:.9rem; letter-spacing:.1em;}
+
+  .reviews-link{
+    display:inline-block;
+    margin-top:2.5rem;
+    font-weight:600;
+    text-decoration:underline;
+    text-decoration-color:var(--marigold);
+    text-underline-offset:4px;
+  }
+
+  /* ---------- visit / footer ---------- */
+  .visit{
+    background:var(--espresso);
+    color:var(--cream);
+    padding:clamp(4rem,8vw,5.5rem) 0 3rem;
+  }
+  .visit-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:3rem;
+  }
+  @media (max-width:760px){
+    .visit-grid{grid-template-columns:1fr;}
+  }
+  .visit .section-title{color:var(--cream);}
+  .visit .kicker{color:var(--marigold);}
+  .visit-detail{margin-top:1.75rem;}
+  .visit-detail dt{
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--marigold);
+    font-weight:700;
+    margin-top:1.4rem;
+  }
+  .visit-detail dd{
+    margin:.3rem 0 0;
+    font-size:1.02rem;
+    line-height:1.5;
+    color:rgba(245,236,217,.92);
+  }
+  .visit-detail .tidbit{
+    font-family:var(--font-hand);
+    color:rgba(245,236,217,.6);
+    font-size:.95rem;
+    margin-top:.35rem;
+  }
+
+  .map-panel{
+    border:1px solid rgba(245,236,217,.25);
+    padding:2rem;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:1.25rem;
+    justify-content:center;
+  }
+  .map-panel svg{width:3rem;height:3rem;color:var(--marigold);}
+
+  .foot-note{
+    margin-top:4rem;
+    padding-top:1.75rem;
+    border-top:1px solid rgba(245,236,217,.15);
+    font-size:.82rem;
+    color:rgba(245,236,217,.5);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:.5rem;
+  }
+
+  /* ---------- sticky action bar ---------- */
+  .sticky-bar{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    display:flex;
+    gap:.75rem;
+    padding:.75rem clamp(1rem,4vw,2rem);
+    background:var(--espresso-deep);
+    border-top:1px solid rgba(245,236,217,.15);
+    transform:translateY(110%);
+    transition:transform .3s ease;
+    z-index:40;
+  }
+  .sticky-bar.visible{transform:translateY(0);}
+  .sticky-bar .btn{flex:1;justify-content:center;padding:.7rem 1rem;font-size:.9rem;}
+  body.has-sticky .visit{padding-bottom:5.5rem;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="kicker">Barra 2 · Kanpur</p>
+      <h1>London Coffee House</h1>
+      <p class="sub">your second home for coffee, chai &amp; good company <span class="hindi">— स्वागत है</span></p>
+
+      <div class="badge-row">
+        <span class="pill"><span class="dot"></span>Open daily · till midnight</span>
+        <div class="stamp"><span class="num">4.7★</span><span class="lbl">58 reviews</span></div>
+        <span class="price-tag">₹1–200 for two</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:+918756417008">Call the cafe</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=London+Coffee+House%2C+Daroga+Chauraha%2C+Malikpuram%2C+Barra+2%2C+Kanpur" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+
+    <div class="cup-art" aria-hidden="true">
+      <svg viewBox="0 0 220 220" width="260" height="260">
+        <g class="steam" stroke="#f5ecd9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8">
+          <path d="M80,70 C70,55 90,45 82,30"/>
+          <path d="M110,70 C100,55 120,45 112,28"/>
+          <path d="M140,70 C130,55 150,45 142,32"/>
+        </g>
+        <path d="M55,95 h95 v45 a47.5,47.5 0 0 1 -95,0 z" fill="#e3d1ab" stroke="#f5ecd9" stroke-width="3"/>
+        <path d="M150,105 h14 a18,18 0 0 1 0,36 h-10" fill="none" stroke="#f5ecd9" stroke-width="4"/>
+        <rect x="45" y="182" width="115" height="10" rx="3" fill="#f5ecd9" opacity=".85"/>
+      </svg>
+    </div>
+  </div>
+
+  <svg class="divider" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 L0,10 L40,25 L80,5 L120,20 L160,8 L200,28 L240,12 L280,22 L320,4 L360,18 L400,30 L440,10 L480,24 L520,6 L560,20 L600,12 L640,26 L680,8 L720,18 L760,4 L800,22 L840,14 L880,28 L920,6 L960,20 L1000,10 L1040,24 L1080,8 L1120,18 L1160,4 L1200,16 L1200,40 Z" fill="#efe3ce"/>
+  </svg>
+</header>
+
+<section class="vibe">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">the vibe</p>
+      <h2 class="section-title">why regulars keep coming back</h2>
+      <p class="section-note">Pulled from what people keep mentioning in Google reviews — 4.7 stars across 58 of them.</p>
+    </div>
+
+    <div class="pin-grid">
+      <article class="pin-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-.5 1 .5 1.5 0 3M12 3c-.5 1 .5 1.5 0 3"/></svg>
+        <h3>The hazelnut cold coffee</h3>
+        <p>It's the drink people bring their friends back for — brewed properly, not the instant-mix kind.</p>
+      </article>
+
+      <article class="pin-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h16M4 10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2M4 10l1 8h14l1-8"/><path d="M6 18h12"/></svg>
+        <h3>Burgers made to order</h3>
+        <p>Quick bites and burgers, cooked fresh rather than sitting around — a recurring shout-out in reviews.</p>
+      </article>
+
+      <article class="pin-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M8 7h6a3 3 0 0 1 0 6H8m0 0h7a3 3 0 0 1 0 6H8"/></svg>
+        <h3>Doesn't dent your wallet</h3>
+        <p>A full round for two still lands around ₹1–200 — genuinely rare for the quality on the table.</p>
+      </article>
+
+      <article class="pin-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+        <h3>Feels like someone's home</h3>
+        <p>More than one visitor calls it their second home in Barra — regulars say the staff remember their order.</p>
+      </article>
+    </div>
+  </div>
+
+  <svg class="divider" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 L0,14 L38,28 L76,8 L114,24 L152,10 L190,30 L228,14 L266,26 L304,6 L342,20 L380,32 L418,12 L456,26 L494,8 L532,22 L570,14 L608,28 L646,10 L684,20 L722,6 L760,24 L798,16 L836,30 L874,8 L912,22 L950,12 L988,26 L1026,10 L1064,20 L1102,6 L1140,18 L1200,10 L1200,40 Z" fill="#231208"/>
+  </svg>
+</section>
+
+<section class="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">what to order</p>
+      <h2 class="section-title">a regular's shortlist</h2>
+      <p class="section-note">A starting point built from what the cafe is known for — swap this out for your real, priced menu.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-col">
+        <h3>Coffee &amp; cold brews</h3>
+        <ul>
+          <li>Hazelnut Cold Coffee <span class="tag">signature</span></li>
+          <li>Classic Cold Coffee</li>
+          <li>Filter Coffee</li>
+          <li>Masala Chai</li>
+        </ul>
+      </div>
+      <div class="menu-col">
+        <h3>Quick bites &amp; burgers</h3>
+        <ul>
+          <li>Veg Burger <span class="tag">popular</span></li>
+          <li>Grilled Cheese Sandwich</li>
+          <li>Peri-Peri Fries</li>
+          <li>Masala Maggi</li>
+        </ul>
+      </div>
+      <div class="menu-col">
+        <h3>Deli &amp; bakes</h3>
+        <ul>
+          <li>Garlic Bread</li>
+          <li>White Sauce Pasta</li>
+          <li>Chocolate Brownie</li>
+          <li>Seasonal Sandwich</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="menu-foot">Menu items above are placeholders based on the cafe's category and reviews — add your actual dishes, photos and prices here.</p>
+  </div>
+
+  <svg class="divider" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,0 L0,26 L40,12 L80,32 L120,16 L160,30 L200,10 L240,26 L280,14 L320,32 L360,18 L400,6 L440,26 L480,12 L520,30 L560,16 L600,28 L640,8 L680,24 L720,14 L760,32 L800,18 L840,6 L880,26 L920,12 L960,30 L1000,16 L1040,28 L1080,8 L1120,24 L1160,14 L1200,30 L1200,0 Z" fill="#e3d1ab"/>
+  </svg>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">from the neighbourhood</p>
+      <h2 class="section-title">what people are saying</h2>
+    </div>
+
+    <div class="review-top">
+      <div class="big-stamp">
+        <span class="stars">4.7★</span>
+        <span class="count">58 reviews</span>
+      </div>
+      <p class="section-note" style="margin:0;">On Google, visitors keep circling back to three things: the price, the cold coffee, and how welcome they feel the moment they sit down.</p>
+    </div>
+
+    <div class="review-grid">
+      <article class="review-card">
+        <p class="stars-mini">★★★★★</p>
+        <p>Great taste and quality for genuinely reasonable prices — the kind of place people say is worth going out of your way for.</p>
+      </article>
+      <article class="review-card">
+        <p class="stars-mini">★★★★★</p>
+        <p>The cold coffee has its own following here, hazelnut especially — several reviewers say it's become their regular order.</p>
+      </article>
+      <article class="review-card">
+        <p class="stars-mini">★★★★★</p>
+        <p>Visitors describe it as less "cafe" and more a warm hangout spot — good food, good company, and owners who make you feel looked after.</p>
+      </article>
+    </div>
+
+    <a class="reviews-link" href="https://www.google.com/maps/search/?api=1&query=London+Coffee+House%2C+Daroga+Chauraha%2C+Malikpuram%2C+Barra+2%2C+Kanpur" target="_blank" rel="noopener">Read all 58 reviews on Google →</a>
+  </div>
+</section>
+
+<footer class="visit" id="visit">
+  <div class="wrap">
+    <div class="visit-grid">
+      <div>
+        <p class="kicker">find us</p>
+        <h2 class="section-title">come sit with us</h2>
+
+        <dl class="visit-detail">
+          <dt>Address</dt>
+          <dd>Daroga Chauraha, Malikpuram, Barra 2, Barra World Bank, Barra, Kanpur, Uttar Pradesh 208027</dd>
+
+          <dt>Hours</dt>
+          <dd>Open every day, till midnight
+            <div class="tidbit">tends to be quietest around 3 PM, if you want a calm table</div>
+          </dd>
+
+          <dt>Phone</dt>
+          <dd><a href="tel:+918756417008" style="text-decoration:underline; text-underline-offset:3px;">087564 17008</a></dd>
+        </dl>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+918756417008">Call now</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=London+Coffee+House%2C+Daroga+Chauraha%2C+Malikpuram%2C+Barra+2%2C+Kanpur" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+
+      <div class="map-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <p style="font-family:var(--font-hand); font-size:1.15rem; color:var(--cream);">Near Daroga Chauraha, Barra 2 — an easy walk from Barra World Bank.</p>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      <span>London Coffee House · Barra 2, Kanpur</span>
+      <span>Vegetarian cafe &amp; deli</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-bar" id="stickyBar">
+  <a class="btn btn-primary" href="tel:+918756417008">Call</a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=London+Coffee+House%2C+Daroga+Chauraha%2C+Malikpuram%2C+Barra+2%2C+Kanpur" target="_blank" rel="noopener">Directions</a>
+</div>
+
+<script>
+  // Sticky call/directions bar appears once the hero is scrolled past.
+  var hero = document.querySelector('.hero');
+  var bar = document.getElementById('stickyBar');
+  if ('IntersectionObserver' in window && hero && bar) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        bar.classList.toggle('visible', !entry.isIntersecting);
+        document.body.classList.toggle('has-sticky', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    obs.observe(hero);
+  }
+
+  // Gentle reveal-on-scroll for cards.
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ revealObs.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+</script>
+
+</body>
+</html>
